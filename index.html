@@ -1,0 +1,110 @@
+
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MGB Royal FC</title>
+
+    <meta name="description" content="MGB Royal FC Official Club and Tournament App">
+
+    <meta name="theme-color" content="#111111">
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="MGB Royal FC">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <link rel="manifest" href="/manifest.webmanifest">
+
+    <link rel="icon" type="image/png" href="/mgb-royal-fc-192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  </head>
+
+  <body>
+    <div id="app"></div>
+
+    <script type="module" src="/src/app.js"></script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("/sw.js")
+        .then(() => {
+          console.log("MGB Royal FC App Ready");
+        })
+        .catch(error => {
+          console.error("Service Worker Error:", error);
+        });
+    });
+  }
+</script>
+
+<style>
+  #mgbInstallAppBtn {
+    display: block;
+    position: fixed;
+    bottom: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999999;
+    background: linear-gradient(135deg, #FFD75E, #D6AD42);
+    color: #111;
+    border: 2px solid #fff0b0;
+    border-radius: 30px;
+    padding: 13px 25px;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(214,173,66,.5);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+</style>
+
+<button id="mgbInstallAppBtn" type="button">
+  📲 INSTALL MGB ROYAL FC
+</button>
+
+<script>
+  let mgbInstallPrompt = null;
+
+  const mgbInstallButton =
+    document.getElementById("mgbInstallAppBtn");
+
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+
+    mgbInstallPrompt = event;
+
+    if (mgbInstallButton) {
+      mgbInstallButton.style.display = "block";
+    }
+  });
+
+  mgbInstallButton?.addEventListener("click", async () => {
+    if (!mgbInstallPrompt) {
+      alert("এই মুহূর্তে Install অপশন পাওয়া যাচ্ছে না। Chrome Menu থেকে Add to Home screen চেষ্টা করো।");
+      return;
+    }
+
+    mgbInstallPrompt.prompt();
+
+    await mgbInstallPrompt.userChoice;
+
+    mgbInstallPrompt = null;
+    mgbInstallButton.style.display = "none";
+  });
+
+  window.addEventListener("appinstalled", () => {
+    if (mgbInstallButton) {
+      mgbInstallButton.style.display = "none";
+    }
+    alert("MGB Royal FC সফলভাবে ইনস্টল হয়েছে!");
+  });
+</script>
+
+  </body>
+</html>
